@@ -200,6 +200,10 @@ for (const exp of expected) {
 console.log(`Commander picker: ${expected.length - optBad}/${expected.length} precons list every card with an eligibility`);
 if (optBad) fails++;
 
+// A legendary Vehicle or Spacecraft leads when it has power and toughness.
+const ship = (power) => ({ name: "Ship", type_line: "Legendary Artifact — Spacecraft", oracle_text: "Station", power, legal_commander: "legal" });
+if (!PodEngine.isLegalCommander(ship("6")) || PodEngine.isLegalCommander(ship(null))) { console.log("VEHICLE COMMANDER FAIL"); fails++; }
+
 // (g) the bracket rules themselves. Synthetic cards keep the mana arithmetic
 // obvious; the real database guards the shape of what the build produces.
 const brCard = (name, cmc, extra = {}) => ({ name, cmc, type_line: "Artifact", oracle_text: "", ...extra });

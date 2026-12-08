@@ -9,12 +9,14 @@ const kws = (card) => (card.keywords || []).map(k => k.toLowerCase());
 
 // A card can lead a deck on its own when it is a legendary creature, when it
 // says so outright ("can be your commander" — the planeswalker commanders),
-// or when it is a creature everywhere except the battlefield (Grist).
+// when it is a creature everywhere except the battlefield (Grist), or when it
+// is a Vehicle or Spacecraft with power and toughness (rule 903.3, 2025).
 export function isLegalCommander(card) {
   if (!card || card.legal_commander === "banned" || card.legal_commander === "not_legal") return false;
   const front = frontFace(card.type_line);
   if (!front.includes("Legendary")) return /can be your commander/i.test(card.oracle_text || "");
   if (front.includes("Creature")) return true;
+  if (/\b(Vehicle|Spacecraft)\b/.test(front) && card.power != null) return true;
   const o = card.oracle_text || "";
   return /can be your commander/i.test(o) || /isn't on the battlefield, it's a [^.]*creature/i.test(o);
 }
